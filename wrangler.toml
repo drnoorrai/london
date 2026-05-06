@@ -1,0 +1,24 @@
+name = "rai-bets"
+main = "worker.js"
+compatibility_date = "2025-04-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Static frontend served from /public.
+# run_worker_first ensures /api/* hits Hono before the static asset matcher.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = true
+
+# D1 database. Run `npx wrangler d1 create rai-bets`, paste the database_id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "rai-bets"
+database_id = "ace8e31c-14e0-4856-8c2f-33554be4062b"
+
+# Custom domain (optional). Comment out the route line if you'd rather use the
+# default *.workers.dev URL while testing.
+# [[routes]]
+# pattern = "bets.rai.farm"
+# custom_domain = true

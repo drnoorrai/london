@@ -1,0 +1,2622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#fafaf9" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Bets" />
+<title>Bets</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #fafaf9;
+  --paper: #ffffff;
+  --line: #ebe9e6;
+  --line-strong: #d6d3d1;
+  --ink: #18181b;
+  --ink-muted: #57534e;
+  --ink-faint: #a8a29e;
+
+  --high: #047857;
+  --medium: #c2410c;
+  --spec: #4f46e5;
+  --shipped: #44403c;
+  --killed: #d6d3d1;
+
+  --noor: #18181b;
+  --sonum: #7c3aed;
+  --tertiary: #0891b2;
+
+  --orchard: #ea580c;
+  --rai: #7c3aed;
+  --podcast: #0891b2;
+  --infra: #525252;
+  --clinical: #0d9488;
+
+  --danger: #b91c1c;
+  --ok: #047857;
+  --warn: #c2410c;
+
+  --font-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+* , *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "ss01", "cv11";
+  overscroll-behavior-y: none;
+}
+button { font-family: inherit; cursor: pointer; }
+input, textarea { font-family: inherit; }
+select { font-family: inherit; }
+
+/* ================================================================
+   BUTTONS
+================================================================ */
+.btn {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  transition: all 100ms;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  letter-spacing: -0.005em;
+  min-height: 38px;
+}
+.btn:hover { border-color: var(--ink); }
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.btn-primary:hover { background: #000; }
+.btn-primary:disabled, .btn:disabled {
+  opacity: 0.4; cursor: not-allowed;
+}
+.btn-ghost {
+  border-color: transparent;
+  color: var(--ink-muted);
+  background: transparent;
+}
+.btn-ghost:hover { background: var(--line); color: var(--ink); }
+.btn-danger {
+  border-color: transparent;
+  color: var(--danger);
+  background: transparent;
+}
+.btn-danger:hover { background: #fef2f2; }
+.btn .kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.55;
+}
+.btn-icon {
+  width: 38px; padding: 0;
+  display: inline-flex;
+  align-items: center; justify-content: center;
+}
+
+/* ================================================================
+   AUTH SCREEN  (mobile-first, centered card)
+================================================================ */
+.auth {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px calc(24px + var(--safe-bottom));
+  padding-top: calc(24px + var(--safe-top));
+  background: var(--bg);
+}
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 28px 24px 22px;
+}
+.auth-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 30px;
+  letter-spacing: -0.015em;
+  margin: 0 0 6px;
+  font-weight: 400;
+  line-height: 1;
+}
+.auth-sub {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-bottom: 22px;
+}
+.auth-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.auth-tab {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 8px 4px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-faint);
+  border-bottom: 1.5px solid transparent;
+  margin-bottom: -1px;
+  transition: all 120ms;
+}
+.auth-tab.active {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+.auth-form { display: none; }
+.auth-form.active { display: block; }
+.auth-error {
+  font-size: 12px;
+  color: var(--danger);
+  margin-top: 10px;
+  min-height: 16px;
+}
+.auth-foot {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  line-height: 1.5;
+  font-family: var(--font-mono);
+}
+
+/* ================================================================
+   APP SHELL
+================================================================ */
+.app {
+  display: none; /* shown after auth */
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0;
+  flex-direction: column;
+}
+.app.ready { display: flex; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  background: rgba(250, 250, 249, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  padding: calc(12px + var(--safe-top)) 16px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 30;
+}
+.brand {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 22px;
+  letter-spacing: -0.015em;
+  margin: 0;
+  font-weight: 400;
+  line-height: 1;
+}
+.brand .by {
+  font-family: var(--font-sans);
+  font-style: normal;
+  color: var(--ink-muted);
+  font-size: 13px;
+  margin-left: 4px;
+}
+.workspace-select {
+  max-width: 220px;
+  min-height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper);
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  padding: 6px 28px 6px 10px;
+}
+.workspace-select:focus {
+  outline: none;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--line);
+}
+.sync-pill .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+.sync-pill[data-status="syncing"] .dot { background: var(--warn); animation: pulse 1.2s infinite; }
+.sync-pill[data-status="offline"] .dot { background: var(--ink-faint); }
+.sync-pill[data-status="error"] .dot { background: var(--danger); }
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.spacer { flex: 1; }
+
+.member-stack {
+  display: inline-flex;
+  align-items: center;
+}
+.member-stack .dri {
+  margin-left: -5px;
+  border: 2px solid var(--bg);
+}
+.member-stack .dri:first-child { margin-left: 0; }
+
+.body {
+  flex: 1;
+  padding: 16px 16px calc(80px + var(--safe-bottom));
+  max-width: 1500px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ================================================================
+   STAGE TABS  (mobile-only, hidden on wide desktop)
+================================================================ */
+.stage-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 0 0 12px;
+  margin: 0 -16px;
+  padding-left: 16px;
+  padding-right: 16px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.stage-tabs::-webkit-scrollbar { display: none; }
+.stage-tab {
+  flex-shrink: 0;
+  padding: 7px 13px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.stage-tab.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.stage-tab .count {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  opacity: 0.7;
+}
+
+/* Filters — collapsible row above board */
+.filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  align-items: center;
+}
+.filters-toggle {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-faint);
+  background: transparent;
+  border: none;
+  padding: 4px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.filters-content {
+  display: none;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  width: 100%;
+}
+.filters-content.open { display: flex; }
+.filter-group { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.filter-label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+  margin-right: 6px;
+}
+.chip {
+  font-size: 11.5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+.chip.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+/* ================================================================
+   BOARD  (single-column on mobile, 6-col on desktop)
+================================================================ */
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+/* Desktop column heads hidden on mobile */
+.col-head { display: none; }
+
+/* CARDS */
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px 11px 17px;
+  position: relative;
+  cursor: pointer;
+  transition: all 120ms;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+.card:hover {
+  border-color: var(--line-strong);
+}
+.card:active {
+  background: #f5f5f4;
+}
+.card.dragging { opacity: 0.4; }
+.card._pending { opacity: 0.6; }
+.card._error { border-color: var(--danger); }
+.card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--killed);
+}
+.card[data-conviction="high"]::before { background: var(--high); }
+.card[data-conviction="medium"]::before { background: var(--medium); }
+.card[data-conviction="speculative"]::before { background: var(--spec); }
+.card[data-stage="shipped"]::before { background: var(--shipped); }
+.card[data-stage="archive"]::before { background: var(--killed); }
+
+.card-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.3;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+.card[data-stage="archive"] .card-title {
+  color: var(--ink-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--line-strong);
+}
+.card-why {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.4;
+  margin-bottom: 9px;
+}
+.card-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dri {
+  width: 19px; height: 19px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: white;
+  flex-shrink: 0;
+  letter-spacing: 0;
+}
+.dri[data-color="0"] { background: var(--noor); }
+.dri[data-color="1"] { background: var(--sonum); }
+.dri[data-color="2"] { background: var(--tertiary); }
+.dri[data-color="joint"] {
+  background: linear-gradient(90deg, var(--noor) 50%, var(--sonum) 50%);
+}
+.tag {
+  font-size: 11px;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
+}
+	.tag::before {
+	  content: '';
+	  width: 6px; height: 6px;
+	  border-radius: 50%;
+	  display: inline-block;
+	}
+	.tag.custom::before { display: none; }
+	.tag-dot {
+	  width: 6px;
+	  height: 6px;
+	  border-radius: 50%;
+	  display: inline-block;
+	  flex-shrink: 0;
+	}
+	.personal-tags {
+	  display: inline-flex;
+	  gap: 4px;
+	  flex-wrap: wrap;
+	}
+	.personal-tag {
+	  font-family: var(--font-mono);
+	  font-size: 10px;
+	  color: var(--ink-faint);
+	  border: 1px solid var(--line);
+	  border-radius: 999px;
+	  padding: 1px 6px;
+	}
+.tag-orchards::before { background: var(--orchard); }
+.tag-rai::before      { background: var(--rai); }
+.tag-podcast::before  { background: var(--podcast); }
+.tag-infra::before    { background: var(--infra); }
+.tag-clinical::before { background: var(--clinical); }
+.due {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-faint);
+}
+.due.urgent { color: var(--danger); }
+.due.overdue { color: var(--danger); font-weight: 500; }
+.learning {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  line-height: 1.45;
+}
+.learning::before { content: '↳ '; color: var(--ink-faint); font-style: normal; }
+.empty-col {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-faint);
+  text-align: center;
+  padding: 28px 8px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+}
+
+/* ================================================================
+   FAB  (mobile capture)
+================================================================ */
+.fab {
+  position: fixed;
+  right: 18px;
+  bottom: calc(18px + var(--safe-bottom));
+  width: 54px; height: 54px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  font-weight: 300;
+  box-shadow: 0 4px 14px rgba(24,24,27,0.18), 0 1px 3px rgba(24,24,27,0.1);
+  z-index: 40;
+  transition: transform 120ms;
+}
+.fab:active { transform: scale(0.94); }
+
+/* ================================================================
+   SHEET / EDITOR  (slide-up on mobile, side-drawer on desktop)
+================================================================ */
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(24,24,27,0.18);
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms;
+}
+.overlay.open { opacity: 1; pointer-events: auto; }
+
+.sheet {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--paper);
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  z-index: 60;
+  transform: translateY(100%);
+  transition: transform 240ms cubic-bezier(.2,.8,.2,1);
+  display: flex;
+  flex-direction: column;
+}
+.sheet.open { transform: translateY(0); }
+.sheet-head {
+  padding: 14px 18px 10px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+.sheet-head::before {
+  content: '';
+  position: absolute;
+  top: 6px; left: 50%;
+  transform: translateX(-50%);
+  width: 36px; height: 4px;
+  background: var(--line-strong);
+  border-radius: 2px;
+}
+.sheet-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 22px;
+  margin: 6px 0 0;
+  letter-spacing: -0.01em;
+  flex: 1;
+}
+.sheet-close {
+  background: transparent;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+  padding: 6px 10px;
+  border-radius: 6px;
+  margin-top: 6px;
+}
+.sheet-close:hover { background: var(--line); color: var(--ink); }
+.sheet-body {
+  padding: 16px 18px 24px;
+  overflow-y: auto;
+  flex: 1;
+  -webkit-overflow-scrolling: touch;
+}
+.sheet-foot {
+  padding: 12px 18px calc(12px + var(--safe-bottom));
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--paper);
+}
+.sheet-foot .btn-danger { margin-right: auto; }
+
+/* ================================================================
+   FORM
+================================================================ */
+.field { margin-bottom: 16px; }
+.field-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+  margin-bottom: 6px;
+}
+	.field input[type="text"],
+	.field input[type="color"],
+	.field input[type="date"],
+.field select,
+.field textarea {
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 120ms;
+  letter-spacing: -0.005em;
+  -webkit-appearance: none;
+  appearance: none;
+}
+	.field input::placeholder, .field textarea::placeholder {
+  color: var(--ink-faint);
+  font-style: italic;
+}
+	.field input:focus, .field textarea:focus {
+	  border-color: var(--ink);
+	}
+	.inline-form {
+	  display: grid;
+	  grid-template-columns: 1fr 44px auto;
+	  gap: 8px;
+	  align-items: center;
+	}
+	.inline-form input[type="color"] {
+	  height: 38px;
+	  padding: 4px;
+	}
+	.tag-list {
+	  display: flex;
+	  flex-wrap: wrap;
+	  gap: 6px;
+	  margin-bottom: 10px;
+	}
+	.tag-choice {
+	  display: inline-flex;
+	  align-items: center;
+	  gap: 6px;
+	  padding: 7px 10px;
+	  border: 1px solid var(--line);
+	  border-radius: 999px;
+	  background: var(--paper);
+	  color: var(--ink-muted);
+	  font-size: 12px;
+	  font-weight: 500;
+	}
+	.tag-choice input {
+	  margin: 0;
+	  accent-color: var(--ink);
+	}
+.field textarea { resize: vertical; min-height: 60px; line-height: 1.45; }
+
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--paper);
+  flex-wrap: wrap;
+  width: 100%;
+}
+.seg button {
+  flex: 1;
+  font-size: 12.5px;
+  padding: 9px 10px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  border-right: 1px solid var(--line);
+  font-weight: 500;
+  white-space: nowrap;
+  min-width: max-content;
+}
+.seg button:last-child { border-right: none; }
+.seg button.active { background: var(--ink); color: var(--paper); }
+.seg button:not(.active):active { background: var(--line); }
+
+/* ================================================================
+   SETTINGS / TOAST
+================================================================ */
+.settings-section {
+  margin-bottom: 24px;
+}
+.settings-h {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+  margin-bottom: 10px;
+}
+.member-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.member-row:last-child { border-bottom: none; }
+	.member-name { font-weight: 500; font-size: 13px; }
+	.member-action {
+	  margin-left: auto;
+	  display: inline-flex;
+	  gap: 8px;
+	  align-items: center;
+	}
+	.member-role {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-left: auto;
+}
+.invite-display {
+  background: var(--line);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  word-break: break-all;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+	  user-select: all;
+	}
+	.settings-tag-row {
+	  display: grid;
+	  grid-template-columns: 1fr 44px auto;
+	  gap: 8px;
+	  align-items: center;
+	  width: 100%;
+	  margin-bottom: 8px;
+	}
+	.settings-tag-row input[type="color"] {
+	  height: 38px;
+	  padding: 4px;
+	}
+
+.toast {
+  position: fixed;
+  bottom: calc(28px + var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 10px 16px;
+  border-radius: 7px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 200ms cubic-bezier(.2,.8,.2,1);
+  z-index: 90;
+  box-shadow: 0 8px 24px rgba(24,24,27,.18);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ================================================================
+   FOOTER (principles, on desktop only)
+================================================================ */
+.footer { display: none; }
+
+/* ================================================================
+   TABLET / DESKTOP
+================================================================ */
+@media (min-width: 720px) {
+  body { font-size: 13px; }
+  .auth-card { padding: 36px 32px 28px; }
+  .auth-title { font-size: 36px; }
+  .topbar { padding-left: 28px; padding-right: 28px; }
+  .body { padding: 22px 28px calc(40px + var(--safe-bottom)); }
+  .sheet {
+    left: auto;
+    width: 480px;
+    border-radius: 0;
+    border-left: 1px solid var(--line);
+    transform: translateX(100%);
+    box-shadow: -10px 0 40px rgba(24,24,27,.04);
+  }
+  .sheet.open { transform: translateX(0); }
+  .sheet-head::before { display: none; }
+  .fab {
+    right: 28px;
+    bottom: calc(28px + var(--safe-bottom));
+  }
+  .seg button { flex: 0 1 auto; }
+}
+
+@media (min-width: 1100px) {
+  .stage-tabs { display: none; }
+  .filters-content { display: flex !important; }
+  .filters-toggle { display: none; }
+  .board {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(220px, 1fr));
+    gap: 10px;
+    align-items: start;
+  }
+  .col { display: flex; flex-direction: column; }
+  .col-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 6px 12px;
+  }
+  .col-name {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+  }
+  .col-count {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-faint);
+    background: var(--line);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  .col-body {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+    min-height: 200px;
+    padding: 4px 0;
+    border-radius: 8px;
+    transition: background 120ms;
+  }
+  .col-body.drag-over {
+    background: var(--line);
+    outline: 1px dashed var(--line-strong);
+    outline-offset: 2px;
+  }
+  .card { padding: 10px 12px 9px 14px; }
+  .card-title { font-size: 13px; }
+  .card-why { font-size: 11.5px; }
+  .card[draggable="true"] { cursor: grab; }
+  .card.dragging { cursor: grabbing; }
+  .fab { display: none; }
+  .footer {
+    display: block;
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .footer-h {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 18px;
+    margin-bottom: 18px;
+  }
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 40px;
+    max-width: 880px;
+    margin-bottom: 28px;
+  }
+  .principle .num {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-faint);
+    margin-right: 8px;
+  }
+  .principle .head {
+    font-weight: 600;
+    font-size: 12.5px;
+  }
+  .principle .body {
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+    margin-top: 4px;
+  }
+  .utils-row {
+    display: flex;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-faint);
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .utils-row .gap { flex: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ AUTH ============ -->
+<div class="auth" id="auth">
+  <div class="auth-card">
+    <h1 class="auth-title">Bets</h1>
+    <p class="auth-sub" id="auth-subtitle">A cofounder operating system. Capture decisions, not tasks.</p>
+
+    <div id="auth-google">
+      <button type="button" class="btn btn-primary" id="btn-google" style="width:100%">Continue with Google</button>
+      <div class="auth-error" id="auth-error-google"></div>
+      <div id="access-request" style="display:none; margin-top:18px; padding-top:18px; border-top:1px solid var(--line)">
+        <div class="auth-sub" style="margin-bottom:12px">Not on the test list yet? Request access for this invite.</div>
+        <div class="field">
+          <label class="field-label">Email address</label>
+          <input type="text" id="access-request-email" placeholder="you@example.com">
+        </div>
+        <button type="button" class="btn" id="btn-access-request" style="width:100%">Request access</button>
+        <div class="auth-error" id="access-request-error"></div>
+      </div>
+    </div>
+
+    <div id="auth-workspace" style="display:none">
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="create">New workspace</button>
+        <button class="auth-tab" data-tab="claim">Claim invite</button>
+      </div>
+
+      <form class="auth-form active" data-form="create" autocomplete="off">
+        <div class="field">
+          <label class="field-label">Workspace name</label>
+          <input type="text" id="auth-ws-name" placeholder="e.g. Rai" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Create workspace</button>
+        <div class="auth-error" id="auth-error-c"></div>
+      </form>
+
+      <form class="auth-form" data-form="claim" autocomplete="off">
+        <div class="field">
+          <label class="field-label">Invite token or URL</label>
+          <input type="text" id="auth-invite" placeholder="Paste here">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Join workspace</button>
+        <div class="auth-error" id="auth-error-j"></div>
+      </form>
+    </div>
+
+    <div class="auth-foot">
+      Sign in is handled by Google. Bets stores a secure app session cookie, not your Google password.
+    </div>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div class="app" id="app">
+  <header class="topbar">
+    <h1 class="brand">Bets <span class="by" id="ws-name"></span></h1>
+    <select class="workspace-select" id="workspace-switcher" aria-label="Switch workspace" style="display:none"></select>
+    <span class="sync-pill" id="sync-pill" data-status="idle">
+      <span class="dot"></span><span class="label">synced</span>
+    </span>
+    <div class="spacer"></div>
+    <div class="member-stack" id="member-stack"></div>
+    <button class="btn btn-icon btn-ghost" id="btn-settings" aria-label="Settings">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="6" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="18" r="1.4"/></svg>
+    </button>
+  </header>
+
+  <main class="body">
+    <div class="stage-tabs" id="stage-tabs"></div>
+
+    <div class="filters">
+      <button class="filters-toggle" id="filters-toggle">Filters +</button>
+      <div class="filters-content" id="filters"></div>
+    </div>
+
+    <div class="board" id="board"></div>
+
+    <footer class="footer">
+      <div class="footer-h">Principles</div>
+      <div class="principles">
+        <div class="principle"><span class="num">i.</span><span class="head">Capture bets, not tasks.</span><div class="body">Every card is a decision phrased as an outcome — "Move off Wix to Cloudflare," not "research hosting."</div></div>
+        <div class="principle"><span class="num">ii.</span><span class="head">Stage, not status.</span><div class="body">Columns reflect commitment level. Triage → Exploring → Committed → In flight → Shipped → Archive.</div></div>
+        <div class="principle"><span class="num">iii.</span><span class="head">One DRI per bet.</span><div class="body">Ownership is named. "Joint" only when truly shared. Never split the board by person.</div></div>
+        <div class="principle"><span class="num">iv.</span><span class="head">Why before what.</span><div class="body">If the rationale doesn't fit on one line, the bet isn't thought through. Park it in Triage.</div></div>
+        <div class="principle"><span class="num">v.</span><span class="head">Conviction is honest.</span><div class="body">High / medium / speculative. The colour stripe is your priors made public.</div></div>
+        <div class="principle"><span class="num">vi.</span><span class="head">Archive with learnings.</span><div class="body">Killed bets are never deleted. Each gets a one-line lesson. The archive compounds.</div></div>
+      </div>
+      <div class="utils-row">
+        <span><kbd>⌘K</kbd> new · <kbd>⌘↵</kbd> save · <kbd>esc</kbd> close · drag cards across columns</span>
+        <span class="gap"></span>
+        <button class="btn btn-ghost" id="btn-export">Export JSON</button>
+        <button class="btn btn-ghost" id="btn-import">Import JSON</button>
+      </div>
+    </footer>
+  </main>
+
+  <button class="fab" id="fab" aria-label="New bet">+</button>
+</div>
+
+<!-- ============ EDITOR SHEET ============ -->
+<div class="overlay" id="overlay"></div>
+<aside class="sheet" id="editor">
+  <div class="sheet-head">
+    <h2 class="sheet-title" id="editor-title">New bet</h2>
+    <button class="sheet-close" id="editor-close">esc</button>
+  </div>
+  <div class="sheet-body">
+    <div class="field">
+      <label class="field-label">The bet</label>
+      <input type="text" id="f-title" placeholder="e.g. Move off Wix to Cloudflare Workers" autocomplete="off">
+    </div>
+    <div class="field">
+      <label class="field-label">Why (one line)</label>
+      <textarea id="f-why" placeholder="What does this unlock?"></textarea>
+    </div>
+    <div class="field">
+      <label class="field-label">DRI</label>
+      <div class="seg" data-seg="dri" id="seg-dri"></div>
+    </div>
+    <div class="field">
+      <label class="field-label">Conviction</label>
+      <div class="seg" data-seg="conviction">
+        <button type="button" data-value="high">High</button>
+        <button type="button" data-value="medium">Medium</button>
+        <button type="button" data-value="speculative">Speculative</button>
+      </div>
+    </div>
+	    <div class="field">
+	      <label class="field-label">Tag</label>
+	      <div class="seg" data-seg="tag" id="seg-tag"></div>
+	    </div>
+	    <div class="field">
+	      <label class="field-label">Personal tags</label>
+	      <div class="tag-list" id="personal-tag-picker"></div>
+	    </div>
+    <div class="field">
+      <label class="field-label">Stage</label>
+      <div class="seg" data-seg="stage">
+        <button type="button" data-value="triage">Triage</button>
+        <button type="button" data-value="exploring">Exploring</button>
+        <button type="button" data-value="committed">Committed</button>
+        <button type="button" data-value="in_flight">In flight</button>
+        <button type="button" data-value="shipped">Shipped</button>
+        <button type="button" data-value="archive">Archive</button>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Who can edit</label>
+      <div class="seg" data-seg="edit_policy">
+        <button type="button" data-value="workspace">Workspace</button>
+        <button type="button" data-value="creator">Creator</button>
+        <button type="button" data-value="assigned">DRI</button>
+        <button type="button" data-value="locked">Mods</button>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Deadline (optional)</label>
+      <input type="date" id="f-deadline">
+    </div>
+    <div class="field" id="f-learning-row" style="display:none">
+      <label class="field-label">Learning</label>
+      <textarea id="f-learning" placeholder="What did we learn? When (if ever) would we revisit?"></textarea>
+    </div>
+  </div>
+  <div class="sheet-foot">
+    <button class="btn btn-danger" id="btn-delete">Delete</button>
+    <button class="btn" id="btn-cancel">Cancel</button>
+    <button class="btn btn-primary" id="btn-save">Save <span class="kbd">⌘↵</span></button>
+  </div>
+</aside>
+
+<!-- ============ SETTINGS SHEET ============ -->
+<aside class="sheet" id="settings">
+  <div class="sheet-head">
+    <h2 class="sheet-title">Settings</h2>
+    <button class="sheet-close" id="settings-close">esc</button>
+  </div>
+  <div class="sheet-body">
+    <div class="settings-section">
+      <div class="settings-h">Workspace</div>
+      <div class="field">
+        <label class="field-label">Workspace name</label>
+        <input type="text" id="settings-ws-name" maxlength="80">
+      </div>
+      <button class="btn" id="btn-rename-workspace">Save workspace name</button>
+      <div class="auth-error" id="settings-ws-error"></div>
+    </div>
+	    <div class="settings-section">
+	      <div class="settings-h">Workspaces</div>
+	      <div id="settings-workspaces"></div>
+	      <div class="inline-form" style="margin-top:12px">
+	        <input type="text" id="settings-new-workspace-name" placeholder="New workspace name" maxlength="80">
+	        <span></span>
+	        <button class="btn" id="btn-settings-create-workspace">Create</button>
+	      </div>
+	      <div class="auth-error" id="settings-create-workspace-error"></div>
+	      <div class="auth-foot" style="margin-top:12px">
+	        Test users can create 2 workspaces. Invited workspaces do not count against this.
+	      </div>
+    </div>
+	    <div class="settings-section">
+	      <div class="settings-h">Invite permissions</div>
+      <div class="field">
+        <label class="field-label">Who can invite members</label>
+        <select id="settings-invite-policy"></select>
+      </div>
+      <button class="btn" id="btn-save-invite-policy">Save invite policy</button>
+	      <div class="auth-error" id="settings-invite-error"></div>
+	    </div>
+	    <div class="settings-section">
+	      <div class="settings-h">Workspace tags</div>
+	      <div class="tag-list" id="settings-workspace-tags"></div>
+	      <div class="inline-form">
+	        <input type="text" id="new-workspace-tag-name" placeholder="New workspace tag" maxlength="40">
+	        <input type="color" id="new-workspace-tag-color" value="#525252" aria-label="Workspace tag color">
+	        <button class="btn" id="btn-add-workspace-tag">Add</button>
+	      </div>
+	      <div class="auth-error" id="settings-tags-error"></div>
+	    </div>
+	    <div class="settings-section">
+	      <div class="settings-h">Personal tags</div>
+	      <div class="tag-list" id="settings-personal-tags"></div>
+	      <div class="inline-form">
+	        <input type="text" id="new-personal-tag-name" placeholder="New personal tag" maxlength="40">
+	        <input type="color" id="new-personal-tag-color" value="#18181b" aria-label="Personal tag color">
+	        <button class="btn" id="btn-add-personal-tag">Add</button>
+	      </div>
+	      <div class="auth-error" id="settings-personal-tags-error"></div>
+	    </div>
+	    <div class="settings-section">
+	      <div class="settings-h">Members</div>
+	      <div id="settings-members"></div>
+	    </div>
+	    <div class="settings-section" id="settings-access-section" style="display:none">
+	      <div class="settings-h">Access requests</div>
+	      <div id="settings-access-requests"></div>
+	    </div>
+    <div class="settings-section">
+      <div class="settings-h">Invite a cofounder</div>
+      <div id="invite-area"></div>
+      <button class="btn" id="btn-invite">Generate invite link</button>
+    </div>
+    <div class="settings-section">
+      <div class="settings-h">Backup</div>
+      <button class="btn btn-ghost" id="btn-export-2">Export JSON</button>
+      <button class="btn btn-ghost" id="btn-import-2">Import JSON</button>
+    </div>
+	    <div class="settings-section">
+	      <div class="settings-h">Session</div>
+	      <button class="btn btn-danger" id="btn-leave-workspace">Leave this workspace</button>
+	      <button class="btn btn-danger" id="btn-signout">Sign out of this device</button>
+	    </div>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+'use strict';
+
+// ============================================================================
+// CONFIG
+// ============================================================================
+
+const API_BASE = '';                  // same-origin (Worker serves both API and assets)
+const STORAGE_KEY = 'rai_bets_v2';
+const TOKEN_KEY  = 'rai_bets_token_v2';
+const POLL_INTERVAL_MS = 15000;
+
+const STAGES = [
+  { key: 'triage',     name: 'Triage' },
+  { key: 'exploring',  name: 'Exploring' },
+  { key: 'committed',  name: 'Committed' },
+  { key: 'in_flight',  name: 'In flight' },
+  { key: 'shipped',    name: 'Shipped' },
+  { key: 'archive',    name: 'Archive' },
+];
+const DEFAULT_WORKSPACE_TAGS = [
+  { key:'orchards', name:'Orchards', color:'#ea580c' },
+  { key:'rai', name:'Rai', color:'#7c3aed' },
+  { key:'podcast', name:'Podcast', color:'#0891b2' },
+  { key:'infra', name:'Infra', color:'#525252' },
+  { key:'clinical', name:'Clinical', color:'#0d9488' },
+];
+let TAGS = DEFAULT_WORKSPACE_TAGS.map(t => t.key);
+let TAG_NAMES = Object.fromEntries(DEFAULT_WORKSPACE_TAGS.map(t => [t.key, t.name]));
+let TAG_COLORS = Object.fromEntries(DEFAULT_WORKSPACE_TAGS.map(t => [t.key, t.color]));
+const CONVICTIONS = [
+  { key: 'high', name: 'High' },
+  { key: 'medium', name: 'Medium' },
+  { key: 'speculative', name: 'Speculative' },
+];
+const INVITE_POLICIES = [
+  { key: 'anyone', name: 'Anyone can invite' },
+  { key: 'moderators', name: 'Owners + moderators' },
+  { key: 'owners', name: 'Owners only' },
+];
+const EDIT_POLICIES = [
+  { key: 'workspace', name: 'Anyone in workspace' },
+  { key: 'creator', name: 'Creator + mods' },
+  { key: 'assigned', name: 'DRI/creator + mods' },
+  { key: 'locked', name: 'Moderators only' },
+];
+
+// ============================================================================
+// STATE
+// ============================================================================
+
+const state = {
+  token: null,
+  signedIn: false,
+  user: null,             // {id, name, initial}
+  workspace: null,        // {id, name}
+  workspaces: [],          // [{id, name, role}]
+  members: [],            // [{id, name, initial, role}]
+  workspaceTags: DEFAULT_WORKSPACE_TAGS.slice(),
+  personalTags: [],
+  isAdmin: false,
+  bets: new Map(),        // id -> bet
+  lastSync: 0,
+  syncStatus: 'idle',     // idle|syncing|offline|error
+  filters: { dri: null, tag: null, conviction: null },
+  activeStage: 'in_flight',
+  editing: null,          // null | 'new' | id
+  pendingWrites: [],      // [{id, kind, body, retries}]
+};
+
+// ============================================================================
+// LOCAL STORAGE  (cache for offline tolerance)
+// ============================================================================
+
+function saveLocal() {
+  try {
+    if (!state.workspace?.id) return;
+    const data = {
+      bets: Array.from(state.bets.values()),
+      lastSync: state.lastSync,
+      pendingWrites: state.pendingWrites,
+    };
+    localStorage.setItem(`${STORAGE_KEY}:${state.workspace.id}`, JSON.stringify(data));
+  } catch {}
+}
+function loadLocal() {
+  try {
+    if (!state.workspace?.id) return;
+    const raw = localStorage.getItem(`${STORAGE_KEY}:${state.workspace.id}`);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    state.bets = new Map((d.bets || []).map(b => [b.id, b]));
+    state.lastSync = d.lastSync || 0;
+    state.pendingWrites = d.pendingWrites || [];
+  } catch {}
+}
+function clearLocal() {
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(TOKEN_KEY);
+  Object.keys(localStorage)
+    .filter(k => k.startsWith(`${STORAGE_KEY}:`))
+    .forEach(k => localStorage.removeItem(k));
+}
+
+// ============================================================================
+// API CLIENT
+// ============================================================================
+
+async function api(path, opts = {}) {
+  const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
+  if (state.token) headers['Authorization'] = `Bearer ${state.token}`;
+  const res = await fetch(API_BASE + path, { ...opts, headers, credentials: 'same-origin' });
+  if (res.status === 401) {
+    state.token = null;
+    state.signedIn = false;
+    state.user = null;
+    localStorage.removeItem(TOKEN_KEY);
+    showAuth();
+    throw new Error('unauthorized');
+  }
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: res.statusText }));
+    throw new Error(err.error || 'request failed');
+  }
+  return res.json();
+}
+
+// ============================================================================
+// SYNC ENGINE
+// ============================================================================
+
+function setSyncStatus(s) {
+  state.syncStatus = s;
+  const pill = document.getElementById('sync-pill');
+  pill.dataset.status = s;
+  const labels = { idle: 'synced', syncing: 'syncing…', offline: 'offline', error: 'sync error' };
+  pill.querySelector('.label').textContent = labels[s] || s;
+}
+
+async function syncDown() {
+  if (!state.user) return;
+  setSyncStatus('syncing');
+  try {
+    const path = state.lastSync ? `/api/changes?since=${state.lastSync}` : '/api/bets';
+    const data = await api(path);
+    for (const bet of data.bets) {
+      if (bet.deleted_at) state.bets.delete(bet.id);
+      else state.bets.set(bet.id, bet);
+    }
+    state.lastSync = data.serverTime;
+    saveLocal();
+    setSyncStatus('idle');
+    render();
+  } catch (e) {
+    if (e.message === 'unauthorized') return;
+    setSyncStatus(navigator.onLine ? 'error' : 'offline');
+  }
+}
+
+async function flushPending() {
+  if (!state.pendingWrites.length || !navigator.onLine) return;
+  const queue = state.pendingWrites.slice();
+  for (const op of queue) {
+    try {
+      if (op.kind === 'create') {
+        await api('/api/bets', { method: 'POST', body: JSON.stringify(op.body) });
+      } else if (op.kind === 'patch') {
+        await api(`/api/bets/${op.id}`, { method: 'PATCH', body: JSON.stringify(op.body) });
+      } else if (op.kind === 'personalTags') {
+        await api(`/api/bets/${op.id}/personal-tags`, { method: 'PUT', body: JSON.stringify({ tagIds: op.tagIds }) });
+      } else if (op.kind === 'delete') {
+        await api(`/api/bets/${op.id}`, { method: 'DELETE' });
+      }
+      state.pendingWrites = state.pendingWrites.filter(x => x !== op);
+      const local = state.bets.get(op.id);
+      if (local) { local._pending = false; local._error = false; }
+    } catch (e) {
+      op.retries = (op.retries || 0) + 1;
+      const local = state.bets.get(op.id);
+      if (local) local._error = true;
+      if (op.retries > 5) {
+        // give up; keep the local optimistic state but stop retrying
+        state.pendingWrites = state.pendingWrites.filter(x => x !== op);
+      }
+      break; // stop on first failure
+    }
+  }
+  saveLocal();
+  render();
+}
+
+function startSyncLoop() {
+  setInterval(() => {
+    if (state.user && document.visibilityState === 'visible') {
+      flushPending().then(syncDown);
+    }
+  }, POLL_INTERVAL_MS);
+  document.addEventListener('visibilitychange', () => {
+    if (state.user && document.visibilityState === 'visible') {
+      flushPending().then(syncDown);
+    }
+  });
+  window.addEventListener('online', () => flushPending().then(syncDown));
+  window.addEventListener('offline', () => setSyncStatus('offline'));
+}
+
+// ============================================================================
+// MUTATIONS  (optimistic; queue failures)
+// ============================================================================
+
+function uid() {
+  return crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36);
+}
+
+function createBet(data) {
+  const id = uid();
+  const t = Date.now();
+  const bet = {
+    ...data, id,
+    workspace_id: state.workspace.id,
+    created_at: t, updated_at: t,
+    created_by: state.user.id, updated_by: state.user.id,
+    _pending: true,
+  };
+  state.bets.set(id, bet);
+  state.pendingWrites.push({ id, kind: 'create', body: { ...data, id } });
+  saveLocal();
+  render();
+  flushPending();
+  return id;
+}
+
+function patchBet(id, data) {
+  const bet = state.bets.get(id);
+  if (!bet) return;
+  Object.assign(bet, data, { updated_at: Date.now(), updated_by: state.user.id, _pending: true });
+  state.bets.set(id, bet);
+  // collapse repeated patches in the queue for the same id
+  state.pendingWrites = state.pendingWrites.filter(x => !(x.id === id && x.kind === 'patch'));
+  state.pendingWrites.push({ id, kind: 'patch', body: data });
+  saveLocal();
+  render();
+  flushPending();
+}
+
+function deleteBet(id) {
+  state.bets.delete(id);
+  state.pendingWrites = state.pendingWrites.filter(x => x.id !== id || x.kind === 'delete');
+  state.pendingWrites.push({ id, kind: 'delete' });
+  saveLocal();
+  render();
+  flushPending();
+}
+
+function setBetPersonalTags(id, tagIds, tags) {
+  const bet = state.bets.get(id);
+  if (bet) {
+    bet.personal_tags = tags;
+    bet._pending = true;
+    state.bets.set(id, bet);
+  }
+  state.pendingWrites = state.pendingWrites.filter(x => !(x.id === id && x.kind === 'personalTags'));
+  state.pendingWrites.push({ id, kind: 'personalTags', tagIds });
+  saveLocal();
+  render();
+  flushPending();
+}
+
+// ============================================================================
+// AUTH FLOW
+// ============================================================================
+
+function showAuth() {
+  document.getElementById('auth').style.display = 'flex';
+  document.getElementById('app').classList.remove('ready');
+  renderAuthMode();
+
+  // Pre-fill invite if URL has ?invite=
+  const params = new URLSearchParams(location.search);
+  const invite = params.get('invite');
+  if (invite) {
+    document.getElementById('auth-invite').value = invite;
+    document.getElementById('access-request').style.display = 'block';
+    document.getElementById('auth-subtitle').textContent = state.signedIn
+      ? 'You have an invite waiting. Join the workspace below.'
+      : 'You have been invited to a workspace. Continue with Google, or request test access for this invite.';
+    activateAuthTab('claim');
+  } else {
+    document.getElementById('access-request').style.display = 'none';
+    document.getElementById('auth-subtitle').textContent = 'A cofounder operating system. Capture decisions, not tasks.';
+  }
+}
+function hideAuth() {
+  document.getElementById('auth').style.display = 'none';
+  document.getElementById('app').classList.add('ready');
+}
+function renderAuthMode() {
+  document.getElementById('auth-google').style.display = state.signedIn ? 'none' : 'block';
+  document.getElementById('auth-workspace').style.display = state.signedIn ? 'block' : 'none';
+}
+function activateAuthTab(tab) {
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+  document.querySelectorAll('.auth-form').forEach(f => f.classList.toggle('active', f.dataset.form === tab));
+}
+
+function startGoogleAuth() {
+  const next = `${location.pathname}${location.search}`;
+  location.href = `/api/auth/google/start?next=${encodeURIComponent(next)}`;
+}
+
+async function requestAccess() {
+  const errEl = document.getElementById('access-request-error');
+  errEl.textContent = '';
+  const email = document.getElementById('access-request-email').value.trim();
+  const params = new URLSearchParams(location.search);
+  const inviteToken = params.get('invite') || '';
+  if (!email || !inviteToken) {
+    errEl.textContent = 'email and invite are required';
+    return;
+  }
+  try {
+    await api('/api/access/request', {
+      method: 'POST',
+      body: JSON.stringify({ email, inviteToken }),
+    });
+    errEl.style.color = 'var(--ok)';
+    errEl.textContent = 'Request sent. Noor will be notified.';
+  } catch (e) {
+    errEl.style.color = 'var(--danger)';
+    errEl.textContent = e.message || 'failed to request access';
+  }
+}
+
+function resetWorkspaceCache() {
+  state.bets = new Map();
+  state.lastSync = 0;
+  state.pendingWrites = [];
+  state.filters = { dri: null, tag: null, conviction: null };
+  applyTagState(DEFAULT_WORKSPACE_TAGS, []);
+}
+
+async function handleCreateWorkspace(e) {
+  e.preventDefault();
+  const errEl = document.getElementById('auth-error-c');
+  errEl.textContent = '';
+  const workspaceName = document.getElementById('auth-ws-name').value.trim();
+  if (!workspaceName) { errEl.textContent = 'workspace name required'; return; }
+  try {
+    const data = await api('/api/auth/create', {
+      method: 'POST',
+      body: JSON.stringify({ workspaceName }),
+    });
+    state.user = data.user;
+    state.workspace = { id: data.workspaceId, name: data.workspaceName };
+    await bootApp();
+    ensureSyncLoop();
+  } catch (e) {
+    errEl.textContent = e.message || 'failed to create';
+  }
+}
+
+async function handleClaimInvite(e) {
+  e.preventDefault();
+  const errEl = document.getElementById('auth-error-j');
+  errEl.textContent = '';
+  let inviteRaw = document.getElementById('auth-invite').value.trim();
+  // accept full URL with ?invite= or just the token
+  const m = inviteRaw.match(/[?&]invite=([^&]+)/);
+  const inviteToken = m ? m[1] : inviteRaw;
+  if (!inviteToken) { errEl.textContent = 'invite required'; return; }
+  try {
+    const data = await api('/api/auth/claim', {
+      method: 'POST',
+      body: JSON.stringify({ inviteToken }),
+    });
+    state.user = data.user;
+    state.workspace = { id: data.workspaceId, name: data.workspaceName };
+    history.replaceState(null, '', location.pathname);
+    await bootApp();
+    ensureSyncLoop();
+  } catch (e) {
+    errEl.textContent = e.message || 'failed to claim';
+  }
+}
+
+async function bootApp() {
+  // hydrate user/workspace/members
+  try {
+    const me = await api('/api/me');
+    state.signedIn = true;
+    state.user = me.user;
+    state.token = state.token || null;
+    state.workspaces = me.workspaces || [];
+    state.isAdmin = !!me.isAdmin;
+    if (!me.workspace) {
+      state.workspace = null;
+      state.members = [];
+      resetWorkspaceCache();
+      showAuth();
+      return;
+    }
+    hideAuth();
+    state.workspace = me.workspace;
+    state.members = me.members;
+    applyTagState(me.workspaceTags, me.personalTags);
+    loadLocal();
+    document.getElementById('ws-name').textContent = '— ' + (me.workspace.name || '');
+    renderWorkspaceSwitcher();
+    renderMemberStack();
+    rebuildSegDri();
+    rebuildSegTags();
+    rebuildFilters();
+    rebuildStageTabs();
+    if (window.matchMedia('(min-width: 1100px)').matches) buildDesktopColumns();
+    render();
+    await syncDown();
+  } catch (e) {
+    console.warn('boot failed', e);
+  }
+}
+
+function renderWorkspaceSwitcher() {
+  const select = document.getElementById('workspace-switcher');
+  select.innerHTML = '';
+  if (!state.workspaces.length) {
+    select.style.display = 'none';
+    return;
+  }
+  state.workspaces.forEach(ws => {
+    const opt = document.createElement('option');
+    opt.value = ws.id;
+    opt.textContent = ws.name;
+    opt.selected = ws.id === state.workspace?.id;
+    select.appendChild(opt);
+  });
+  select.style.display = state.workspaces.length > 1 ? 'block' : 'none';
+}
+
+async function switchWorkspace(id, reopenSettings = false) {
+  if (!id || id === state.workspace?.id) return;
+  try {
+    await api(`/api/workspaces/${id}/select`, { method: 'POST' });
+    resetWorkspaceCache();
+    document.getElementById('board').innerHTML = '';
+    await bootApp();
+    toast('Workspace switched');
+    if (reopenSettings) openSettings();
+  } catch (e) {
+    toast('Failed: ' + e.message);
+    renderWorkspaceSwitcher();
+  }
+}
+
+function signOut() {
+  if (!confirm('Sign out of this device? Your data stays in the workspace.')) return;
+  api('/api/auth/logout', { method: 'POST' }).catch(() => {});
+  clearLocal();
+  state.signedIn = false;
+  state.token = null;
+  state.bets = new Map();
+  location.reload();
+}
+
+// ============================================================================
+// HELPERS
+// ============================================================================
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+function formatDate(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (isNaN(d)) return '';
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const thisYear = new Date().getFullYear();
+  return d.getFullYear() === thisYear
+    ? `${months[d.getMonth()]} ${d.getDate()}`
+    : `${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+}
+function daysUntil(iso) {
+  if (!iso) return null;
+  const d = new Date(iso);
+  if (isNaN(d)) return null;
+  const today = new Date(); today.setHours(0,0,0,0);
+  return Math.ceil((d - today) / 86400000);
+}
+function memberByDri(dri) {
+  if (dri === 'joint') return null;
+  return state.members.find(m => m.id === dri);
+}
+function driColorIdx(dri) {
+  if (dri === 'joint') return 'joint';
+  const idx = state.members.findIndex(m => m.id === dri);
+  return idx >= 0 ? String(idx % 3) : '0';
+}
+function driLabel(dri) {
+  if (dri === 'joint') {
+    const inits = state.members.slice(0, 2).map(m => m.initial).join('·');
+    return inits || 'J';
+  }
+  const m = memberByDri(dri);
+  return m ? m.initial : '?';
+}
+function isWorkspaceManager() {
+  return state.workspace?.role === 'owner' || state.workspace?.role === 'moderator';
+}
+function isWorkspaceOwner() {
+  return state.workspace?.role === 'owner';
+}
+function applyTagState(workspaceTags = DEFAULT_WORKSPACE_TAGS, personalTags = []) {
+  const usable = (workspaceTags || []).filter(t => t.key && t.name);
+  state.workspaceTags = usable.length ? usable : DEFAULT_WORKSPACE_TAGS.slice();
+  state.personalTags = personalTags || [];
+  TAGS = state.workspaceTags.map(t => t.key);
+  TAG_NAMES = Object.fromEntries(state.workspaceTags.map(t => [t.key, t.name]));
+  TAG_COLORS = Object.fromEntries(state.workspaceTags.map(t => [t.key, t.color || '#525252']));
+  if (state.filters.tag && !TAGS.includes(state.filters.tag)) state.filters.tag = null;
+}
+function tagName(key) {
+  return TAG_NAMES[key] || key || 'Tag';
+}
+function tagColor(key) {
+  return TAG_COLORS[key] || '#a8a29e';
+}
+function firstTag() {
+  return TAGS[0] || DEFAULT_WORKSPACE_TAGS[0].key;
+}
+function renderTagPill(key, name = tagName(key), color = tagColor(key)) {
+  return `<span class="tag custom"><span class="tag-dot" style="background:${escapeHtml(color)}"></span>${escapeHtml(name)}</span>`;
+}
+function rebuildSegTags() {
+  const seg = document.getElementById('seg-tag');
+  if (!seg) return;
+  seg.innerHTML = '';
+  state.workspaceTags.forEach(tag => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.value = tag.key;
+    b.textContent = tag.name;
+    seg.appendChild(b);
+  });
+}
+function canEditBetLocal(bet) {
+  if (!bet) return false;
+  if (isWorkspaceManager()) return true;
+  const policy = bet.edit_policy || 'workspace';
+  if (policy === 'workspace') return true;
+  if (policy === 'creator') return bet.created_by === state.user?.id;
+  if (policy === 'assigned') return bet.created_by === state.user?.id || bet.dri === state.user?.id;
+  return false;
+}
+
+// ============================================================================
+// RENDER
+// ============================================================================
+
+function rebuildSegDri() {
+  const seg = document.getElementById('seg-dri');
+  seg.innerHTML = '';
+  state.members.forEach(m => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.value = m.id;
+    b.textContent = m.name;
+    seg.appendChild(b);
+  });
+  if (state.members.length > 1) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.value = 'joint';
+    b.textContent = 'Joint';
+    seg.appendChild(b);
+  }
+}
+
+function renderMemberStack() {
+  const root = document.getElementById('member-stack');
+  root.innerHTML = '';
+  state.members.forEach((m, i) => {
+    const el = document.createElement('span');
+    el.className = 'dri';
+    el.dataset.color = String(i % 3);
+    el.textContent = m.initial;
+    el.title = `${m.name}${m.id === state.user.id ? ' (you)' : ''}`;
+    root.appendChild(el);
+  });
+}
+
+function rebuildFilters() {
+  const root = document.getElementById('filters');
+  root.innerHTML = '';
+  const groups = [
+    { group: 'dri', label: 'DRI',
+      options: [{key:'all',name:'All'},
+        ...state.members.map(m => ({key:m.id, name:m.name})),
+        ...(state.members.length > 1 ? [{key:'joint',name:'Joint'}] : []),
+      ]
+    },
+    { group: 'tag', label: 'Tag',
+      options: [{key:'all',name:'All'}, ...TAGS.map(t => ({key:t, name: TAG_NAMES[t]}))]
+    },
+    { group: 'conviction', label: 'Conviction',
+      options: [{key:'all',name:'All'}, ...CONVICTIONS.map(c => ({key:c.key, name:c.name}))]
+    },
+  ];
+  groups.forEach(g => {
+    const wrap = document.createElement('div');
+    wrap.className = 'filter-group';
+    wrap.innerHTML = `<span class="filter-label">${g.label}</span>`;
+    g.options.forEach(opt => {
+      const c = document.createElement('span');
+      c.className = 'chip';
+      c.textContent = opt.name;
+      if ((opt.key === 'all' && !state.filters[g.group]) ||
+          (state.filters[g.group] === opt.key)) c.classList.add('active');
+      c.onclick = () => {
+        state.filters[g.group] = (opt.key === 'all') ? null : opt.key;
+        rebuildFilters();
+        render();
+      };
+      wrap.appendChild(c);
+    });
+    root.appendChild(wrap);
+  });
+}
+
+function rebuildStageTabs() {
+  const root = document.getElementById('stage-tabs');
+  root.innerHTML = '';
+  STAGES.forEach(s => {
+    const btn = document.createElement('button');
+    btn.className = 'stage-tab' + (s.key === state.activeStage ? ' active' : '');
+    btn.innerHTML = `${s.name} <span class="count">0</span>`;
+    btn.onclick = () => {
+      state.activeStage = s.key;
+      rebuildStageTabs();
+      render();
+    };
+    btn.dataset.stage = s.key;
+    root.appendChild(btn);
+  });
+}
+
+function buildDesktopColumns() {
+  const board = document.getElementById('board');
+  board.innerHTML = '';
+  STAGES.forEach(s => {
+    const col = document.createElement('div');
+    col.className = 'col';
+    col.dataset.col = s.key;
+    col.innerHTML = `
+      <div class="col-head">
+        <span class="col-name">${s.name}</span>
+        <span class="col-count" data-count="${s.key}">0</span>
+      </div>
+      <div class="col-body" data-stage="${s.key}"></div>
+    `;
+    board.appendChild(col);
+  });
+  setupDesktopDropZones();
+}
+
+function setupDesktopDropZones() {
+  document.querySelectorAll('.col-body').forEach(body => {
+    body.ondragover = e => { e.preventDefault(); body.classList.add('drag-over'); };
+    body.ondragleave = e => { if (e.target === body) body.classList.remove('drag-over'); };
+    body.ondrop = e => {
+      e.preventDefault();
+      body.classList.remove('drag-over');
+      const id = e.dataTransfer.getData('text/plain');
+      const stage = body.dataset.stage;
+      const bet = state.bets.get(id);
+      if (!bet || bet.stage === stage) return;
+      patchBet(id, { stage });
+      if (stage === 'archive' && !bet.learning) openEditor(id);
+      else toast(`Moved to ${STAGES.find(x => x.key === stage).name}`);
+    };
+  });
+}
+
+function applyFilters(bet) {
+  return (!state.filters.dri || bet.dri === state.filters.dri) &&
+         (!state.filters.tag || bet.tag === state.filters.tag) &&
+         (!state.filters.conviction || bet.conviction === state.filters.conviction);
+}
+
+function render() {
+  const isDesktop = window.matchMedia('(min-width: 1100px)').matches;
+
+  // counts for stage tabs (mobile)
+  const counts = Object.fromEntries(STAGES.map(s => [s.key, 0]));
+  for (const b of state.bets.values()) {
+    if (b.deleted_at) continue;
+    if (!applyFilters(b)) continue;
+    counts[b.stage]++;
+  }
+  document.querySelectorAll('.stage-tab').forEach(btn => {
+    const c = btn.querySelector('.count');
+    if (c) c.textContent = counts[btn.dataset.stage] || 0;
+  });
+  document.querySelectorAll('[data-count]').forEach(el => {
+    el.textContent = counts[el.dataset.count] || 0;
+  });
+
+  if (isDesktop) {
+    // render into 6 columns
+    if (!document.querySelector('.col')) buildDesktopColumns();
+    STAGES.forEach(s => {
+      const body = document.querySelector(`.col-body[data-stage="${s.key}"]`);
+      body.innerHTML = '';
+      const list = Array.from(state.bets.values())
+        .filter(b => !b.deleted_at && b.stage === s.key && applyFilters(b))
+        .sort(sortBets);
+      if (!list.length) {
+        body.innerHTML = `<div class="empty-col">empty</div>`;
+      } else {
+        list.forEach(b => body.appendChild(renderCard(b, true)));
+      }
+    });
+  } else {
+    // single column for active stage
+    const board = document.getElementById('board');
+    board.innerHTML = '';
+    const list = Array.from(state.bets.values())
+      .filter(b => !b.deleted_at && b.stage === state.activeStage && applyFilters(b))
+      .sort(sortBets);
+    if (!list.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-col';
+      empty.textContent = 'no bets in this stage yet';
+      board.appendChild(empty);
+    } else {
+      list.forEach(b => board.appendChild(renderCard(b, false)));
+    }
+  }
+}
+
+function sortBets(a, b) {
+  const da = daysUntil(a.deadline), db = daysUntil(b.deadline);
+  if (da !== null && db !== null) return da - db;
+  if (da !== null) return -1;
+  if (db !== null) return 1;
+  return (b.updated_at || 0) - (a.updated_at || 0);
+}
+
+function renderCard(bet, draggable) {
+  const el = document.createElement('div');
+  el.className = 'card';
+  if (bet._pending) el.classList.add('_pending');
+  if (bet._error) el.classList.add('_error');
+  el.dataset.id = bet.id;
+  el.dataset.conviction = bet.conviction;
+  el.dataset.stage = bet.stage;
+  if (draggable) el.draggable = true;
+
+  let dueHtml = '';
+  if (bet.deadline) {
+    const days = daysUntil(bet.deadline);
+    let cls = '';
+    let label = formatDate(bet.deadline);
+    if (days !== null) {
+      if (days < 0) { cls = 'overdue'; label = `${Math.abs(days)}d late`; }
+      else if (days <= 7) { cls = 'urgent'; }
+    }
+    dueHtml = `<span class="due ${cls}">${label}</span>`;
+  }
+  const learningHtml = (bet.stage === 'archive' && bet.learning)
+    ? `<div class="learning">${escapeHtml(bet.learning)}</div>` : '';
+  const policy = EDIT_POLICIES.find(p => p.key === (bet.edit_policy || 'workspace'));
+  const policyHtml = policy && bet.edit_policy && bet.edit_policy !== 'workspace'
+    ? `<span class="due">${escapeHtml(policy.name)}</span>` : '';
+  const personalHtml = (bet.personal_tags || []).length
+    ? `<span class="personal-tags">${bet.personal_tags.map(t => `<span class="personal-tag">${escapeHtml(t.name)}</span>`).join('')}</span>`
+    : '';
+
+  el.innerHTML = `
+    <div class="card-title">${escapeHtml(bet.title)}</div>
+    ${bet.why ? `<div class="card-why">${escapeHtml(bet.why)}</div>` : ''}
+    <div class="card-foot">
+      <span class="dri" data-color="${driColorIdx(bet.dri)}">${driLabel(bet.dri)}</span>
+      ${renderTagPill(bet.tag)}
+      ${personalHtml}
+      ${policyHtml}
+      ${dueHtml}
+    </div>
+    ${learningHtml}
+  `;
+
+  el.onclick = () => openEditor(bet.id);
+  if (draggable) {
+    el.ondragstart = e => {
+      e.dataTransfer.setData('text/plain', bet.id);
+      e.dataTransfer.effectAllowed = 'move';
+      el.classList.add('dragging');
+    };
+    el.ondragend = () => el.classList.remove('dragging');
+  }
+  return el;
+}
+
+// ============================================================================
+// EDITOR
+// ============================================================================
+
+function openEditor(id) {
+  state.editing = id;
+  let bet;
+  if (id === 'new') {
+    bet = {
+      id: 'new', title: '', why: '',
+      dri: state.user.id, tag: firstTag(),
+      conviction: 'medium', stage: state.activeStage || 'triage',
+      edit_policy: 'workspace',
+      deadline: '', learning: '', personal_tags: [],
+    };
+  } else {
+    bet = state.bets.get(id);
+    if (!bet) return;
+  }
+  document.getElementById('editor-title').textContent = id === 'new' ? 'New bet' : 'Edit bet';
+  document.getElementById('f-title').value = bet.title || '';
+  document.getElementById('f-why').value = bet.why || '';
+  document.getElementById('f-deadline').value = bet.deadline || '';
+  document.getElementById('f-learning').value = bet.learning || '';
+  setSeg('dri', bet.dri);
+  setSeg('tag', bet.tag);
+  setSeg('conviction', bet.conviction);
+  setSeg('stage', bet.stage);
+  setSeg('edit_policy', bet.edit_policy || 'workspace');
+  renderPersonalTagPicker(bet.personal_tags || []);
+  toggleLearning(bet.stage === 'archive');
+  const editable = id === 'new' || canEditBetLocal(bet);
+  document.getElementById('btn-save').disabled = !editable;
+  document.getElementById('btn-delete').style.display = (id === 'new') ? 'none' : 'inline-flex';
+  document.getElementById('btn-delete').disabled = !editable;
+  openSheet('editor');
+  setTimeout(() => document.getElementById('f-title').focus(), 140);
+}
+function closeEditor() {
+  state.editing = null;
+  closeSheet('editor');
+}
+function setSeg(group, value) {
+  document.querySelectorAll(`[data-seg="${group}"] button`).forEach(b => {
+    b.classList.toggle('active', b.dataset.value === value);
+  });
+}
+function getSeg(group) {
+  const b = document.querySelector(`[data-seg="${group}"] button.active`);
+  return b ? b.dataset.value : null;
+}
+function toggleLearning(show) {
+  document.getElementById('f-learning-row').style.display = show ? 'block' : 'none';
+}
+function renderPersonalTagPicker(selectedTags) {
+  const root = document.getElementById('personal-tag-picker');
+  const selected = new Set((selectedTags || []).map(t => t.id));
+  root.innerHTML = '';
+  if (!state.personalTags.length) {
+    root.innerHTML = '<span class="auth-foot" style="margin:0;padding:0;border:0">Create personal tags in Settings.</span>';
+    return;
+  }
+  state.personalTags.forEach(tag => {
+    const label = document.createElement('label');
+    label.className = 'tag-choice';
+    label.innerHTML = `
+      <input type="checkbox" value="${escapeHtml(tag.id)}" ${selected.has(tag.id) ? 'checked' : ''}>
+      <span class="tag-dot" style="background:${escapeHtml(tag.color || '#18181b')}"></span>
+      <span>${escapeHtml(tag.name)}</span>
+    `;
+    root.appendChild(label);
+  });
+}
+function selectedPersonalTagIds() {
+  return Array.from(document.querySelectorAll('#personal-tag-picker input:checked')).map(input => input.value);
+}
+function setupSegHandlers() {
+  document.querySelectorAll('.seg').forEach(seg => {
+    const group = seg.dataset.seg;
+    seg.addEventListener('click', e => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      seg.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (group === 'stage') toggleLearning(btn.dataset.value === 'archive');
+    });
+  });
+}
+function saveEditor() {
+  if (state.editing === null) return;
+  const personalTagIds = selectedPersonalTagIds();
+  const personalTags = state.personalTags.filter(t => personalTagIds.includes(t.id));
+  const data = {
+    title: document.getElementById('f-title').value.trim(),
+    why: document.getElementById('f-why').value.trim() || null,
+    deadline: document.getElementById('f-deadline').value || null,
+    learning: document.getElementById('f-learning').value.trim() || null,
+    dri: getSeg('dri'),
+    tag: getSeg('tag'),
+    conviction: getSeg('conviction'),
+    stage: getSeg('stage'),
+    edit_policy: getSeg('edit_policy') || 'workspace',
+  };
+  if (!data.title) { toast('Title required'); return; }
+  if (state.editing === 'new') {
+    const id = createBet({ ...data, personal_tags: personalTags });
+    setBetPersonalTags(id, personalTagIds, personalTags);
+    toast('Bet captured');
+  } else {
+    patchBet(state.editing, data);
+    setBetPersonalTags(state.editing, personalTagIds, personalTags);
+    toast('Saved');
+  }
+  closeEditor();
+}
+function deleteCurrent() {
+  if (state.editing === 'new' || state.editing === null) return;
+  if (!confirm('Delete this bet? Use Archive instead if it shipped or got killed — you keep the learning.')) return;
+  deleteBet(state.editing);
+  closeEditor();
+  toast('Deleted');
+}
+
+// ============================================================================
+// SETTINGS SHEET
+// ============================================================================
+
+function openSettings() {
+  document.getElementById('settings-ws-name').value = state.workspace?.name || '';
+  document.getElementById('settings-ws-error').textContent = '';
+  document.getElementById('settings-invite-error').textContent = '';
+  document.getElementById('settings-create-workspace-error').textContent = '';
+  const inviteSelect = document.getElementById('settings-invite-policy');
+  inviteSelect.innerHTML = '';
+  INVITE_POLICIES.forEach(policy => {
+    const opt = document.createElement('option');
+    opt.value = policy.key;
+    opt.textContent = policy.name;
+    opt.selected = policy.key === (state.workspace?.invitePolicy || state.workspace?.invite_policy || 'anyone');
+    inviteSelect.appendChild(opt);
+  });
+  inviteSelect.disabled = !isWorkspaceManager();
+  document.getElementById('btn-save-invite-policy').disabled = !isWorkspaceManager();
+  const wsRoot = document.getElementById('settings-workspaces');
+  wsRoot.innerHTML = '';
+  state.workspaces.forEach(ws => {
+    const row = document.createElement('div');
+    row.className = 'member-row';
+    const action = ws.id === state.workspace?.id
+      ? `<span class="member-role">${escapeHtml(ws.role || 'member')}</span>`
+      : `<span class="member-action">
+          <span class="member-role">${escapeHtml(ws.role || 'member')}</span>
+          <button class="btn btn-ghost settings-switch-workspace" data-workspace-id="${escapeHtml(ws.id)}">Open</button>
+        </span>`;
+    row.innerHTML = `
+      <span class="member-name">${escapeHtml(ws.name)}${ws.id === state.workspace?.id ? ' (current)' : ''}</span>
+      ${action}
+    `;
+    wsRoot.appendChild(row);
+  });
+  wsRoot.querySelectorAll('.settings-switch-workspace').forEach(btn => {
+    btn.onclick = e => switchWorkspace(e.currentTarget.dataset.workspaceId, true);
+  });
+  const mems = document.getElementById('settings-members');
+  mems.innerHTML = '';
+  state.members.forEach((m, i) => {
+    const row = document.createElement('div');
+    row.className = 'member-row';
+    const roleControl = isWorkspaceOwner() && m.id !== state.user.id && m.role !== 'owner'
+      ? `<select class="workspace-select member-role-select" data-member-id="${escapeHtml(m.id)}">
+          <option value="member" ${m.role === 'member' ? 'selected' : ''}>member</option>
+          <option value="moderator" ${m.role === 'moderator' ? 'selected' : ''}>moderator</option>
+        </select>`
+      : `<span class="member-role">${escapeHtml(m.role || 'member')}</span>`;
+    row.innerHTML = `
+      <span class="dri" data-color="${i % 3}">${escapeHtml(m.initial)}</span>
+      <span class="member-name">${escapeHtml(m.name)}${m.id === state.user.id ? ' (you)' : ''}</span>
+      ${roleControl}
+    `;
+    mems.appendChild(row);
+  });
+  mems.querySelectorAll('.member-role-select').forEach(sel => {
+    sel.onchange = e => updateMemberRole(e.target.dataset.memberId, e.target.value);
+  });
+  renderSettingsTags();
+  document.getElementById('settings-tags-error').textContent = '';
+  document.getElementById('settings-personal-tags-error').textContent = '';
+  document.getElementById('settings-access-section').style.display = state.isAdmin ? 'block' : 'none';
+  if (state.isAdmin) loadAdminAccessRequests();
+  document.getElementById('invite-area').innerHTML = '';
+  openSheet('settings');
+}
+
+function renderSettingsTags() {
+  const workspaceRoot = document.getElementById('settings-workspace-tags');
+  workspaceRoot.innerHTML = isWorkspaceManager()
+    ? state.workspaceTags.map(tag => `
+      <div class="settings-tag-row">
+        <input type="text" value="${escapeHtml(tag.name)}" maxlength="40" data-tag-name="${escapeHtml(tag.id)}">
+        <input type="color" value="${escapeHtml(tag.color || '#525252')}" data-tag-color="${escapeHtml(tag.id)}" aria-label="${escapeHtml(tag.name)} color">
+        <button class="btn settings-save-workspace-tag" data-tag-id="${escapeHtml(tag.id)}">Save</button>
+      </div>
+    `).join('')
+    : state.workspaceTags.map(tag => renderTagPill(tag.key, tag.name, tag.color)).join('');
+  workspaceRoot.querySelectorAll('.settings-save-workspace-tag').forEach(btn => {
+    btn.onclick = e => updateWorkspaceTag(e.currentTarget.dataset.tagId);
+  });
+  const personalRoot = document.getElementById('settings-personal-tags');
+  personalRoot.innerHTML = state.personalTags.length
+    ? state.personalTags.map(tag => renderTagPill(tag.key, tag.name, tag.color)).join('')
+    : '<span class="auth-foot" style="margin:0;padding:0;border:0">Only you can see personal tags.</span>';
+}
+
+async function renameWorkspace() {
+  const err = document.getElementById('settings-ws-error');
+  err.textContent = '';
+  const name = document.getElementById('settings-ws-name').value.trim();
+  if (!name) { err.textContent = 'workspace name required'; return; }
+  try {
+    const data = await api(`/api/workspaces/${state.workspace.id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ name }),
+    });
+    state.workspace = { ...state.workspace, ...data.workspace };
+    state.workspaces = state.workspaces.map(ws => ws.id === data.workspace.id ? { ...ws, name: data.workspace.name } : ws);
+    document.getElementById('ws-name').textContent = '— ' + data.workspace.name;
+    renderWorkspaceSwitcher();
+    toast('Workspace renamed');
+    openSettings();
+  } catch (e) {
+    err.textContent = e.message || 'failed to rename';
+  }
+}
+
+async function updateInvitePolicy() {
+  const err = document.getElementById('settings-invite-error');
+  err.textContent = '';
+  const invitePolicy = document.getElementById('settings-invite-policy').value;
+  try {
+    const data = await api(`/api/workspaces/${state.workspace.id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ invitePolicy }),
+    });
+    state.workspace = { ...state.workspace, ...data.workspace };
+    toast('Invite policy saved');
+    openSettings();
+  } catch (e) {
+    err.textContent = e.message || 'failed to save';
+  }
+}
+
+async function updateMemberRole(memberId, role) {
+  try {
+    await api(`/api/workspaces/${state.workspace.id}/members/${memberId}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ role }),
+    });
+    state.members = state.members.map(m => m.id === memberId ? { ...m, role } : m);
+    toast('Role updated');
+    openSettings();
+  } catch (e) {
+    toast('Failed: ' + e.message);
+    openSettings();
+  }
+}
+
+async function addWorkspaceTag() {
+  const err = document.getElementById('settings-tags-error');
+  err.textContent = '';
+  const nameEl = document.getElementById('new-workspace-tag-name');
+  const colorEl = document.getElementById('new-workspace-tag-color');
+  try {
+    const data = await api('/api/workspace-tags', {
+      method: 'POST',
+      body: JSON.stringify({ name: nameEl.value.trim(), color: colorEl.value }),
+    });
+    applyTagState(data.workspaceTags, data.personalTags);
+    nameEl.value = '';
+    rebuildSegTags();
+    rebuildFilters();
+    renderSettingsTags();
+    render();
+    toast('Workspace tag added');
+  } catch (e) {
+    err.textContent = e.message || 'failed to add tag';
+  }
+}
+
+async function updateWorkspaceTag(tagId) {
+  const err = document.getElementById('settings-tags-error');
+  err.textContent = '';
+  const name = Array.from(document.querySelectorAll('[data-tag-name]'))
+    .find(el => el.dataset.tagName === tagId)?.value.trim();
+  const color = Array.from(document.querySelectorAll('[data-tag-color]'))
+    .find(el => el.dataset.tagColor === tagId)?.value;
+  try {
+    const data = await api(`/api/workspace-tags/${tagId}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ name, color }),
+    });
+    applyTagState(data.workspaceTags, data.personalTags);
+    rebuildSegTags();
+    rebuildFilters();
+    renderSettingsTags();
+    render();
+    toast('Workspace tag saved');
+  } catch (e) {
+    err.textContent = e.message || 'failed to save tag';
+  }
+}
+
+async function createWorkspaceFromSettings() {
+  const err = document.getElementById('settings-create-workspace-error');
+  err.textContent = '';
+  const input = document.getElementById('settings-new-workspace-name');
+  const workspaceName = input.value.trim();
+  if (!workspaceName) { err.textContent = 'workspace name required'; return; }
+  try {
+    await api('/api/auth/create', {
+      method: 'POST',
+      body: JSON.stringify({ workspaceName }),
+    });
+    resetWorkspaceCache();
+    document.getElementById('board').innerHTML = '';
+    await bootApp();
+    openSettings();
+    toast('Workspace created');
+  } catch (e) {
+    err.textContent = e.message || 'failed to create workspace';
+  }
+}
+
+async function addPersonalTag() {
+  const err = document.getElementById('settings-personal-tags-error');
+  err.textContent = '';
+  const nameEl = document.getElementById('new-personal-tag-name');
+  const colorEl = document.getElementById('new-personal-tag-color');
+  try {
+    const data = await api('/api/personal-tags', {
+      method: 'POST',
+      body: JSON.stringify({ name: nameEl.value.trim(), color: colorEl.value }),
+    });
+    applyTagState(data.workspaceTags || state.workspaceTags, data.personalTags || []);
+    nameEl.value = '';
+    renderSettingsTags();
+    toast('Personal tag added');
+  } catch (e) {
+    err.textContent = e.message || 'failed to add personal tag';
+  }
+}
+
+async function loadAdminAccessRequests() {
+  const root = document.getElementById('settings-access-requests');
+  root.innerHTML = '<span class="auth-foot" style="margin:0;padding:0;border:0">Loading requests…</span>';
+  try {
+    const data = await api('/api/admin/access-requests');
+    const testUsers = (data.testUsers || []).join(', ') || 'No test users configured';
+    const rows = data.requests || [];
+    root.innerHTML = `
+      <div class="auth-foot" style="margin:0 0 10px;padding:0;border:0">Google test users: ${escapeHtml(testUsers)}</div>
+      <div style="max-height:180px;overflow-y:auto;border:1px solid var(--line);border-radius:6px;padding:4px 0">
+        ${rows.length ? rows.map(r => `
+          <div class="member-row">
+            <span class="member-name">${escapeHtml(r.email)}</span>
+            <span class="member-role">${escapeHtml(r.workspace_name || 'unknown')}</span>
+          </div>
+        `).join('') : '<span class="auth-foot" style="margin:8px 12px;padding:0;border:0;display:block">No access requests yet.</span>'}
+      </div>
+    `;
+  } catch (e) {
+    root.innerHTML = `<span class="auth-error">${escapeHtml(e.message || 'failed to load')}</span>`;
+  }
+}
+
+async function generateInvite() {
+  try {
+    const data = await api('/api/auth/invite', { method: 'POST' });
+    const url = `${location.origin}${location.pathname}?invite=${data.inviteToken}`;
+    const area = document.getElementById('invite-area');
+    area.innerHTML = `
+      <div class="invite-display">${escapeHtml(url)}</div>
+      <button class="btn" id="btn-copy-invite">Copy link</button>
+    `;
+    document.getElementById('btn-copy-invite').onclick = () => {
+      navigator.clipboard.writeText(url).then(() => toast('Invite link copied'));
+    };
+  } catch (e) {
+    toast('Failed: ' + e.message);
+  }
+}
+
+async function leaveWorkspace() {
+  if (!state.workspace?.id) return;
+  if (!confirm('Leave this workspace? You will lose access until an owner or moderator sends you a new invite.')) return;
+  try {
+    await api(`/api/workspaces/${state.workspace.id}/leave`, { method: 'POST' });
+    resetWorkspaceCache();
+    closeSheet('settings');
+    await bootApp();
+    toast('Workspace left');
+  } catch (e) {
+    toast('Failed: ' + e.message);
+  }
+}
+
+// ============================================================================
+// SHEET / OVERLAY
+// ============================================================================
+
+function openSheet(name) {
+  document.getElementById(name).classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+}
+function closeSheet(name) {
+  document.getElementById(name).classList.remove('open');
+  // close overlay only if no sheets are open
+  setTimeout(() => {
+    if (!document.querySelector('.sheet.open')) {
+      document.getElementById('overlay').classList.remove('open');
+    }
+  }, 50);
+}
+
+// ============================================================================
+// EXPORT / IMPORT
+// ============================================================================
+
+function exportJSON() {
+  const data = Array.from(state.bets.values()).filter(b => !b.deleted_at);
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `bets-${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  toast('Exported');
+}
+
+function importJSON() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'application/json';
+  input.onchange = e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async ev => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        if (!Array.isArray(data)) throw new Error('expected array');
+        if (!confirm(`Import ${data.length} bets? They'll be created in this workspace alongside existing data.`)) return;
+        for (const b of data) {
+          createBet({
+            title: b.title || 'Untitled',
+            why: b.why || null,
+            dri: state.members.find(m => m.id === b.dri) ? b.dri : state.user.id,
+            conviction: b.conviction || 'medium',
+            tag: TAGS.includes(b.tag) ? b.tag : firstTag(),
+            stage: STAGES.find(s => s.key === b.stage) ? b.stage : 'triage',
+            deadline: b.deadline || null,
+            learning: b.learning || null,
+          });
+        }
+        toast(`Imported ${data.length}`);
+      } catch (err) {
+        toast('Import failed: ' + err.message);
+      }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+// ============================================================================
+// TOAST
+// ============================================================================
+
+let toastTimer;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+}
+
+// ============================================================================
+// EVENT WIRING
+// ============================================================================
+
+function wire() {
+  // auth tabs
+  document.getElementById('btn-google').onclick = startGoogleAuth;
+  document.getElementById('btn-access-request').onclick = requestAccess;
+  document.querySelectorAll('.auth-tab').forEach(t => t.onclick = () => activateAuthTab(t.dataset.tab));
+  document.querySelector('[data-form="create"]').onsubmit = handleCreateWorkspace;
+  document.querySelector('[data-form="claim"]').onsubmit = handleClaimInvite;
+
+  // app
+  document.getElementById('fab').onclick = () => openEditor('new');
+  document.getElementById('btn-settings').onclick = openSettings;
+  document.getElementById('workspace-switcher').onchange = e => switchWorkspace(e.target.value);
+  document.getElementById('editor-close').onclick = closeEditor;
+  document.getElementById('settings-close').onclick = () => closeSheet('settings');
+  document.getElementById('btn-cancel').onclick = closeEditor;
+  document.getElementById('btn-save').onclick = saveEditor;
+  document.getElementById('btn-delete').onclick = deleteCurrent;
+  document.getElementById('btn-invite').onclick = generateInvite;
+  document.getElementById('btn-rename-workspace').onclick = renameWorkspace;
+  document.getElementById('btn-save-invite-policy').onclick = updateInvitePolicy;
+  document.getElementById('btn-add-workspace-tag').onclick = addWorkspaceTag;
+  document.getElementById('btn-settings-create-workspace').onclick = createWorkspaceFromSettings;
+  document.getElementById('btn-add-personal-tag').onclick = addPersonalTag;
+  document.getElementById('btn-leave-workspace').onclick = leaveWorkspace;
+  document.getElementById('btn-signout').onclick = signOut;
+  document.getElementById('btn-export-2').onclick = exportJSON;
+  document.getElementById('btn-import-2').onclick = importJSON;
+  const exp = document.getElementById('btn-export'); if (exp) exp.onclick = exportJSON;
+  const imp = document.getElementById('btn-import'); if (imp) imp.onclick = importJSON;
+
+  // overlay
+  document.getElementById('overlay').onclick = () => {
+    closeEditor();
+    closeSheet('settings');
+  };
+
+  // filters toggle
+  document.getElementById('filters-toggle').onclick = () => {
+    const c = document.getElementById('filters');
+    c.classList.toggle('open');
+    document.getElementById('filters-toggle').textContent =
+      c.classList.contains('open') ? 'Filters −' : 'Filters +';
+  };
+
+  setupSegHandlers();
+
+  // keyboard
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (state.editing !== null) closeEditor();
+      closeSheet('settings');
+      return;
+    }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (!document.querySelector('.sheet.open')) openEditor('new');
+      return;
+    }
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+      if (state.editing !== null) { e.preventDefault(); saveEditor(); }
+    }
+  });
+
+  // re-render on viewport change between mobile/desktop
+  let lastDesktop = window.matchMedia('(min-width: 1100px)').matches;
+  window.addEventListener('resize', () => {
+    const isDesktop = window.matchMedia('(min-width: 1100px)').matches;
+    if (isDesktop !== lastDesktop) {
+      lastDesktop = isDesktop;
+      document.getElementById('board').innerHTML = '';
+      if (isDesktop) buildDesktopColumns();
+      render();
+    }
+  });
+}
+
+// ============================================================================
+// INIT
+// ============================================================================
+
+let _syncLoopStarted = false;
+function ensureSyncLoop() {
+  if (_syncLoopStarted) return;
+  _syncLoopStarted = true;
+  startSyncLoop();
+}
+
+async function init() {
+  wire();
+  state.token = localStorage.getItem(TOKEN_KEY);
+  try {
+    await bootApp();
+    ensureSyncLoop();
+  } catch {
+    showAuth();
+  }
+}
+
+init();
+
+})();
+</script>
+</body>
+</html>

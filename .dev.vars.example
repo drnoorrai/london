@@ -1,0 +1,6 @@
+GOOGLE_CLIENT_ID="your-google-oauth-client-id.apps.googleusercontent.com"
+GOOGLE_CLIENT_SECRET="your-google-oauth-client-secret"
+TEST_USER_EMAILS="noor.rai.ca@gmail.com,another-tester@example.com"
+ACCESS_REQUEST_NOTIFY_EMAIL="noor.rai.ca@gmail.com"
+RESEND_API_KEY="optional-resend-api-key-for-email-notifications"
+EMAIL_FROM="Bets <onboarding@resend.dev>"

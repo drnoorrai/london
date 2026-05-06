@@ -1,0 +1,21 @@
+{
+  "name": "rai-bets",
+  "version": "2.0.0",
+  "description": "A bets board for cofounders. Cloudflare Worker + D1.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create rai-bets",
+    "db:migrate:local": "wrangler d1 execute rai-bets --file=schema.sql --local",
+    "db:migrate:remote": "wrangler d1 execute rai-bets --file=schema.sql --remote",
+    "tail": "wrangler tail"
+  },
+  "dependencies": {
+    "hono": "^4.6.0"
+  },
+  "devDependencies": {
+    "wrangler": "^3.90.0"
+  }
+}
